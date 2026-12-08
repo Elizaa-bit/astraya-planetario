@@ -17,3 +17,10 @@
 
 ## Evidencia científica
 k = (1 + cos α)/2. Con α=60°, cos α=0,5; k=0,75. Con 90°, k=0,50; con 180°, k=0. Ejecuta `npm test`: los tests verifican fórmula y vectores, hora peruana, calendario y catálogo de hechos. Los eventos y efemérides son aproximaciones; contrastar fechas reales con fuentes de precisión y registrar diferencias. No se ha verificado la precisión observacional en esta entrega.
+
+## Prueba adicional de AR (8.0)
+1. Abrir sitio HTTPS en el celular. Observatorio → Explorar cielo real; permitir cámara y sensor. Comprobar imagen de la cámara trasera.
+2. Apuntar hacia norte geográfico cerca del horizonte; calibrar. Registrar rumbo y altura, girar hacia este y verificar aproximadamente 90°. Inclinar arriba y abajo.
+3. Contrastar Luna o una estrella brillante visible con una referencia astronómica independiente para la misma hora y localidad. Ajustar campo visual y registrar error aproximado; no confundir etiquetas con detección óptica.
+4. Cerrar y comprobar que el indicador de cámara desaparezca. Si se deniega permiso, comprobar aviso y salida hacia modo manual.
+Resultado físico: pendiente. Prueba aislada Chromium: cámara de canvas y sensor sintético, apertura, calibración, proyección y cierre correctos.

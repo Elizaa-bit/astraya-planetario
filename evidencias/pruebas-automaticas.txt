@@ -1,93 +1,130 @@
 
-> astraya-planetario@7.0.0 test
+> astraya-planetario@8.0.0 test
 > node --test pruebas/*.test.js
 
 TAP version 13
 # Subtest: Venus: casos manuales 0, 60, 90, 120, 180 grados
 ok 1 - Venus: casos manuales 0, 60, 90, 120, 180 grados
   ---
-  duration_ms: 3.563968
+  duration_ms: 2.455166
   type: 'test'
   ...
 # Subtest: Venus: geometría de vectores, ángulo 60°
 ok 2 - Venus: geometría de vectores, ángulo 60°
   ---
-  duration_ms: 0.699646
+  duration_ms: 0.460014
   type: 'test'
   ...
 # Subtest: Venus: geometría degenerada detectada
 ok 3 - Venus: geometría degenerada detectada
   ---
-  duration_ms: 0.208475
+  duration_ms: 0.123826
   type: 'test'
   ...
 # Subtest: Fecha en Perú y cambio de día UTC
 ok 4 - Fecha en Perú y cambio de día UTC
   ---
-  duration_ms: 1.039318
+  duration_ms: 0.608858
   type: 'test'
   ...
 # Subtest: Copiloto: esta noche 9 usa hoy, no fecha simulada
 ok 5 - Copiloto: esta noche 9 usa hoy, no fecha simulada
   ---
-  duration_ms: 1.396793
+  duration_ms: 0.800086
   type: 'test'
   ...
 # Subtest: Copiloto: voz, minutos, mañana y madrugada
 ok 6 - Copiloto: voz, minutos, mañana y madrugada
   ---
-  duration_ms: 1.017417
+  duration_ms: 1.203864
   type: 'test'
   ...
 # Subtest: Calendario: lunas llenas dentro del mes civil peruano
 ok 7 - Calendario: lunas llenas dentro del mes civil peruano
   ---
-  duration_ms: 0.628884
+  duration_ms: 0.424312
   type: 'test'
   ...
 # Subtest: Conjunciones: mínimo angular sintético detectado y ordenado
 ok 8 - Conjunciones: mínimo angular sintético detectado y ordenado
   ---
-  duration_ms: 0.932482
+  duration_ms: 0.686589
   type: 'test'
   ...
 # Subtest: 4 lunas galileanas y al menos 10 datos con fuentes
 ok 9 - 4 lunas galileanas y al menos 10 datos con fuentes
   ---
-  duration_ms: 0.458247
+  duration_ms: 0.363518
   type: 'test'
   ...
 # Subtest: Caída libre: caso manual Tierra
 ok 10 - Caída libre: caso manual Tierra
   ---
-  duration_ms: 1.305831
+  duration_ms: 0.770421
   type: 'test'
   ...
 # Subtest: Caída libre: la masa no altera el tiempo y Luna tarda más
 ok 11 - Caída libre: la masa no altera el tiempo y Luna tarda más
   ---
-  duration_ms: 0.345067
+  duration_ms: 0.233581
   type: 'test'
   ...
 # Subtest: Caída libre: parámetros inválidos
 ok 12 - Caída libre: parámetros inválidos
   ---
-  duration_ms: 1.151781
+  duration_ms: 0.415351
   type: 'test'
   ...
 # Subtest: Carta: cenit, norte, este, sur, oeste
 ok 13 - Carta: cenit, norte, este, sur, oeste
   ---
-  duration_ms: 0.686269
+  duration_ms: 0.247867
   type: 'test'
   ...
-1..13
-# tests 13
+# Subtest: Sensor: teléfono vertical mirando norte, este, sur, oeste
+ok 14 - Sensor: teléfono vertical mirando norte, este, sur, oeste
+  ---
+  duration_ms: 1.007532
+  type: 'test'
+  ...
+# Subtest: Sensor: inclinación al cenit y nadir
+ok 15 - Sensor: inclinación al cenit y nadir
+  ---
+  duration_ms: 1.392531
+  type: 'test'
+  ...
+# Subtest: Calibración: corrige norte relativo y rechaza posición vertical al cielo
+ok 16 - Calibración: corrige norte relativo y rechaza posición vertical al cielo
+  ---
+  duration_ms: 0.3827
+  type: 'test'
+  ...
+# Subtest: AR: centro, derecha, arriba y objeto detrás de la cámara
+ok 17 - AR: centro, derecha, arriba y objeto detrás de la cámara
+  ---
+  duration_ms: 0.661198
+  type: 'test'
+  ...
+# Subtest: AR: rotación de pantalla conserva dirección de cámara y gira ejes
+ok 18 - AR: rotación de pantalla conserva dirección de cámara y gira ejes
+  ---
+  duration_ms: 0.323692
+  type: 'test'
+  ...
+# Subtest: Sensor: no acepta datos inexistentes
+ok 19 - Sensor: no acepta datos inexistentes
+  ---
+  duration_ms: 0.179059
+  type: 'test'
+  ...
+1..19
+# tests 19
 # suites 0
-# pass 13
+# pass 19
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 115.605056
-Prueba aislada Chromium: comparador, caída animada, reinicio, carta, filtros y callback de orientación; API simulada. No valida escena WebGL ni sensores.
+# duration_ms 98.784479
+
+Prueba aislada Chromium (cámara y datos de orientación simulados): apertura, calibración, proyección y liberación de pista al cerrar: OK. No equivale a una prueba física ni a un build integrado.

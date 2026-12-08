@@ -1,3 +1,9 @@
+## 8.0.0 — Exploración del cielo real
+- Antes: sensor orientaba únicamente la escena virtual; ahora: botón visible, cámara trasera, superposición aproximada de astros y líneas calculadas, hora actual, calibración, campo visual ajustable y liberación de cámara.
+- Preferencia por eventos de orientación absoluta cuando existen; mantiene modo virtual y manual.
+- Seis pruebas nuevas de orientación/proyección y comprobación aislada con cámara y eventos simulados.
+- Pendientes: build en equipo del estudiante, precisión de alineación en celular real, nueva medición de FPS y usabilidad.
+
 # ASTRAYA 7.0 — Atlas y física planetaria
 
 - Comparador interactivo de cuerpos con diámetro relativo, período orbital y gravedad de referencia NASA.
