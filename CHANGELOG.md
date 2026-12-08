@@ -57,3 +57,9 @@
 - Taller: snapshot antes de gravedad y pausa al deshacer desde el panel. Conserva tres estructuras.
 - Cache de texturas, rutas estáticas aptas para Vite, compresión WebP de ocho mapas 2K; importmap preservado en Live Server.
 - Configuración de build, descarga opcional de catálogo y despliegue, plantillas QA/SUS, capturas históricas y matriz de rúbrica. Build, pruebas reales y publicación pendientes.
+
+## 8.1.0 — Optimización de arranque
+- Antes: Lighthouse reportó rendimiento 39, FCP 5,0 s, LCP 13,6 s, TBT 700 ms, SI 15,5 s, CLS 0,012 (captura de la evaluación de la usuaria en producción).
+- Después (implementación, pendiente de medir): bienvenida HTML sin motor ni fuentes remotas bloqueantes; el botón ya existente carga el 3D, mide primer cuadro y texturas; costa y taller se construyen al acceder; iluminación ambiental, GSAP y catálogo fuera del arranque crítico; render 3D omitido cuando no es visible durante AR/foto o pestaña oculta. Se conservan modelos, texturas 2K, animaciones y AR.
+- Se evita pedir el catálogo local inexistente en el build; si se genera antes del build se usa primero. Añadida descripción HTML.
+- No se afirma un puntaje Lighthouse posterior hasta medirlo en producción. Probar también `?directo=1` y registrar el tiempo de inicio 3D, además de la portada.

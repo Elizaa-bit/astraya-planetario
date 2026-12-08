@@ -29,7 +29,8 @@ export async function crearMotor(op) {
   const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.target.set(...(op.camara?.target ?? [0, 0, 0])); controls.maxPolarAngle = op.maxPolar ?? Math.PI * 0.495; controls.update();
   Object.assign(M, { THREE, renderer, scene, camera, controls, canvas });
-  { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = op.entorno ?? 0.35; }
+  function prepararEntorno(){const pm=new THREE.PMREMGenerator(renderer), room=new RoomEnvironment();try{scene.environment=pm.fromScene(room,.04).texture;if(!op.entornoDiferido)scene.environmentIntensity=op.entorno??.35;}finally{room.dispose?.();pm.dispose();}}
+  if(op.entornoDiferido)scene.environmentIntensity=op.entorno??.35;else prepararEntorno();
   // ---------- cielo y luz natural
   if (op.cielo !== false) {
     const sky = new Sky(); sky.scale.setScalar(20000); scene.add(sky); M.sky = sky;
@@ -237,7 +238,8 @@ export async function crearMotor(op) {
   M.ia = new Copiloto(M, op);
 
   // ---------- bucle
-  const reloj = new THREE.Clock(); let acum = 0, fpsT = 0, fpsN = 0;
+  const reloj = new THREE.Clock(); let acum = 0, fpsT = 0, fpsN = 0, primerCuadro=true, resolverPrimerFrame, rechazarPrimerFrame;
+  M.primerFrame=new Promise((resolve,reject)=>{resolverPrimerFrame=resolve;rechazarPrimerFrame=reject;});M.primerFrame.catch(()=>{});
   renderer.setAnimationLoop(() => {
     const rawDt=reloj.getDelta();const dt = Math.min(0.05, rawDt); M.tiempo += dt;
     if (vuelo) { vuelo.k = Math.min(1, vuelo.k + dt / vuelo.dur); const s = vuelo.k * vuelo.k * (3 - 2 * vuelo.k); camera.position.lerpVectors(vuelo.p0, vuelo.p1, s); controls.target.lerpVectors(vuelo.t0, vuelo.t1, s); if (vuelo.k >= 1) vuelo = null; }
@@ -253,7 +255,9 @@ export async function crearMotor(op) {
       if (M.seleccion) caja.setFromObject(M.seleccion); }
     for (const f of M.cadaFrame) f(dt, M.tiempo);
     M.ui.frame(dt);
-    renderer.render(scene, camera);
+    if(op.entornoDiferido && (document.hidden || (!renderer.xr.isPresenting && (document.body.classList.contains('obs-photo') || document.querySelector('.ar-sky[open]')))))return;
+    try{renderer.render(scene, camera);}catch(e){if(primerCuadro){primerCuadro=false;rechazarPrimerFrame(e);renderer.setAnimationLoop(null);return;}throw e;}
+    if(primerCuadro){primerCuadro=false;resolverPrimerFrame();if(op.entornoDiferido){const later=()=>{try{prepararEntorno();}catch(e){console.warn('Iluminación ambiental opcional no disponible',e);}};if('requestIdleCallback' in window)requestIdleCallback(later,{timeout:2500});else setTimeout(later,1000);}}
     fpsN++; fpsT += rawDt; if (fpsT > 0.5) { M.fps = fpsN / fpsT; fpsN = 0; fpsT = 0; M.ui.fps(M.fps); }
   });
   return M;

@@ -18,8 +18,9 @@ const urls={
   venus_atmosphere:new URL('./assets/2k_venus_atmosphere.webp',import.meta.url).href,
   venus_surface:new URL('./assets/2k_venus_surface.webp',import.meta.url).href
 };
-const cache=new Map();
-export function tex(n, color=true){const key=n+':'+color;if(cache.has(key))return cache.get(key);if(!urls[n])throw new Error('Textura desconocida: '+n);const t=loader.load(urls[n]);cache.set(key,t);if(color)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+const cache=new Map(), cargas=[];
+export async function texturasIniciales(){const resultados=await Promise.allSettled([...cargas]);return {total:resultados.length,errores:resultados.filter(x=>x.status==='rejected').length};}
+export function tex(n, color=true){const key=n+':'+color;if(cache.has(key))return cache.get(key);if(!urls[n])throw new Error('Textura desconocida: '+n);let ok,fail;const listo=new Promise((res,rej)=>{ok=res;fail=rej;});listo.catch(()=>{});cargas.push(listo);const t=loader.load(urls[n],ok,undefined,fail);cache.set(key,t);if(color)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
 export function materiales(app,solar,solS,enSolar,cuerpos){
  const objetos={...enSolar,Sol:solS}; const mapas={};
  for(const [n,o] of Object.entries(objetos)){o.geometry.dispose();const r=n==='Sol'?22:o.userData.radius??(n==='Luna'?1.1:({Mercurio:.9,Venus:1.6,Tierra:1.7,Marte:1.2,'Júpiter':4.2,Saturno:3.6,Urano:2.6,Neptuno:2.5}[n])*2.4);o.geometry=new THREE.SphereGeometry(r,64,40);const t=mapas[n]=tex(FILES[n]);o.material.map=t;o.material.color.set(0xffffff);o.material.needsUpdate=true;}

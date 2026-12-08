@@ -4,6 +4,7 @@ import { existsSync, copyFileSync, mkdirSync } from 'node:fs';
 const catalogo=resolve('planetario/assets/estrellas.json');
 export default defineConfig({
  base:'./',
+ define:{__ASTRAYA_LOCAL_CATALOG__:JSON.stringify(existsSync(catalogo))},
  plugins:[{
    name:'astraya-importmap-live-server',
    // Live Server usa el importmap; Vite resuelve las dependencias de npm.
