@@ -1,0 +1,93 @@
+
+> astraya-planetario@7.0.0 test
+> node --test pruebas/*.test.js
+
+TAP version 13
+# Subtest: Venus: casos manuales 0, 60, 90, 120, 180 grados
+ok 1 - Venus: casos manuales 0, 60, 90, 120, 180 grados
+  ---
+  duration_ms: 3.563968
+  type: 'test'
+  ...
+# Subtest: Venus: geometría de vectores, ángulo 60°
+ok 2 - Venus: geometría de vectores, ángulo 60°
+  ---
+  duration_ms: 0.699646
+  type: 'test'
+  ...
+# Subtest: Venus: geometría degenerada detectada
+ok 3 - Venus: geometría degenerada detectada
+  ---
+  duration_ms: 0.208475
+  type: 'test'
+  ...
+# Subtest: Fecha en Perú y cambio de día UTC
+ok 4 - Fecha en Perú y cambio de día UTC
+  ---
+  duration_ms: 1.039318
+  type: 'test'
+  ...
+# Subtest: Copiloto: esta noche 9 usa hoy, no fecha simulada
+ok 5 - Copiloto: esta noche 9 usa hoy, no fecha simulada
+  ---
+  duration_ms: 1.396793
+  type: 'test'
+  ...
+# Subtest: Copiloto: voz, minutos, mañana y madrugada
+ok 6 - Copiloto: voz, minutos, mañana y madrugada
+  ---
+  duration_ms: 1.017417
+  type: 'test'
+  ...
+# Subtest: Calendario: lunas llenas dentro del mes civil peruano
+ok 7 - Calendario: lunas llenas dentro del mes civil peruano
+  ---
+  duration_ms: 0.628884
+  type: 'test'
+  ...
+# Subtest: Conjunciones: mínimo angular sintético detectado y ordenado
+ok 8 - Conjunciones: mínimo angular sintético detectado y ordenado
+  ---
+  duration_ms: 0.932482
+  type: 'test'
+  ...
+# Subtest: 4 lunas galileanas y al menos 10 datos con fuentes
+ok 9 - 4 lunas galileanas y al menos 10 datos con fuentes
+  ---
+  duration_ms: 0.458247
+  type: 'test'
+  ...
+# Subtest: Caída libre: caso manual Tierra
+ok 10 - Caída libre: caso manual Tierra
+  ---
+  duration_ms: 1.305831
+  type: 'test'
+  ...
+# Subtest: Caída libre: la masa no altera el tiempo y Luna tarda más
+ok 11 - Caída libre: la masa no altera el tiempo y Luna tarda más
+  ---
+  duration_ms: 0.345067
+  type: 'test'
+  ...
+# Subtest: Caída libre: parámetros inválidos
+ok 12 - Caída libre: parámetros inválidos
+  ---
+  duration_ms: 1.151781
+  type: 'test'
+  ...
+# Subtest: Carta: cenit, norte, este, sur, oeste
+ok 13 - Carta: cenit, norte, este, sur, oeste
+  ---
+  duration_ms: 0.686269
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115.605056
+Prueba aislada Chromium: comparador, caída animada, reinicio, carta, filtros y callback de orientación; API simulada. No valida escena WebGL ni sensores.

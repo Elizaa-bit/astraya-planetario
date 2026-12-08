@@ -1,0 +1,24 @@
+PROYECTO INTEGRADOR · 8 APLICACIONES 3D CON IA (S16–S17)
+
+CÓMO ABRIR
+1. Descomprime la carpeta y ábrela en VS Code.
+2. Clic derecho en index.html → «Open with Live Server» (no con doble clic: los módulos no cargan en file://).
+3. Para voz (🎙) usa Chrome o Edge. Para la mano (✋) permite la cámara; el modelo se descarga de Google la primera vez.
+
+CONTROLES COMUNES
+1 Explorar (arrastrar gira · rueda zoom · clic selecciona · doble clic acerca · F encuadra)
+2 Caminar / Volar (WASD · Shift correr · Espacio saltar/subir · E agarrar · Q o clic lanzar · Esc suelta el ratón)
+3 Construir (clic en una pieza: flechas = mover (G), anillos = rotar (R) · Supr borrar · Ctrl+D duplicar · Ctrl+Z deshacer · paleta inferior)
+4 Simular (física activa: clic empuja · laboratorio a la derecha)
+Herramientas: Medir · Corte · Desarmar · Física · Rejilla · Deshacer · Captura · Guardar/Cargar
+Copiloto IA: escribe, habla o usa la mano. Di «ayuda» para ver sus órdenes.
+
+ESTRUCTURA (para los equipos)
+motor/motor.js  → escena, modos, física (cannon-es), piezas, explosión, corte, medición, deshacer
+motor/ui.js     → interfaz (barra, inspector, laboratorio, paleta, HUD)
+motor/ia.js     → copiloto: intérprete de órdenes + búsqueda en la base de conocimiento + voz + mano
+<reto>/app.js   → escena, simulación, laboratorio y herramientas de IA del reto
+Agregar una herramienta de IA:  app.ia.herramienta({ id, claves: ['palabras'], run: (texto) => ({ texto, traza }) })
+Agregar conocimiento: en crearMotor({ conocimiento: [{ t: 'dato', f: 'fuente', k: 'palabras clave' }] })
+
+Modelos educativos simplificados. Three.js 0.170 · cannon-es 0.20 · MediaPipe Tasks Vision 0.10.14.

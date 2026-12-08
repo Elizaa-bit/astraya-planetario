@@ -1,0 +1,24 @@
+{
+  "name": "astraya-planetario",
+  "version": "7.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "test": "node --test pruebas/*.test.js",
+    "catalogo": "node scripts/catalogo.mjs",
+    "build": "vite build && node scripts/comprobar-build.mjs",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "cannon-es": "0.20.0",
+    "gsap": "3.12.5"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}
